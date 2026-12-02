@@ -1,389 +1,432 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Portfolio for Ardienne Salas</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ardienne Salas | QA Analyst &amp; Software Engineer</title>
+<meta name="description" content="Step into my interactive 3D office to explore my work experience, skills, projects and certifications in QA, test automation and software engineering.">
+<meta name="author" content="Ardienne Salas">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ardienne Salas">
+<meta property="og:title" content="Ardienne Salas | QA Analyst &amp; Software Engineer">
+<meta property="og:description" content="Step into my interactive 3D office to explore my work experience, skills, projects and certifications.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ardienne Salas | QA Analyst &amp; Software Engineer">
+<meta name="twitter:description" content="Step into my interactive 3D office to explore my work experience, skills, projects and certifications.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1623'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%238fb4ff'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Fraunces:opsz,wght@9..144,500&display=swap">
+<style>
+:root{--bg:#07090d;--ink:#e8eaee;--mute:#8d95a3;--line:#2a313c;--glow:#8fb4ff;--panel:#0f141b;--bloom:#a58bf0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;left:20px;top:calc(16px + env(safe-area-inset-top,0px));pointer-events:none}
+#hud h1{font:500 clamp(22px,3.4vw,34px)/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+#hud p{margin:0;color:var(--mute);font-size:14px;max-width:34ch}
+#open{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#07090d;border:0;border-radius:999px;padding:12px 22px;font:600 14px Sora,sans-serif;cursor:pointer}
+#open:focus-visible,.tab:focus-visible,.role:focus-visible,#x:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+#views{position:fixed;right:16px;top:calc(16px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:6px}
+#views button{background:rgba(7,9,13,.75);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:400 13px Sora,sans-serif;cursor:pointer;text-align:left}
+#views button:hover{border-color:var(--glow)}#views button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+#hud,#views,#open{transition:opacity .4s}
+body.zoomed #hud,body.zoomed #views,body.zoomed #open{opacity:0;pointer-events:none}
+#ov{position:fixed;inset:0;background:rgba(4,6,9,.72);display:none;align-items:center;justify-content:center;padding:16px}
+#ov.on{display:flex}
+#win{width:min(920px,100%);height:min(600px,100%);background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 60px rgba(143,180,255,.12);animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+@media(prefers-reduced-motion:reduce){#win{animation:none}}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--mute);padding:8px 14px;border-radius:6px;font:600 14px Sora,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:#1a212c;color:var(--ink)}
+#x{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;font:400 13px Sora,sans-serif}
+#body{flex:1;min-height:0;display:flex}
+#roles{width:260px;border-right:1px solid var(--line);overflow:auto;padding:10px;flex:none}
+.role{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--ink);padding:12px;cursor:pointer;font:400 14px Sora,sans-serif;border-radius:0 6px 6px 0}
+.role small{display:block;color:var(--mute);margin-top:3px;font-size:12px}
+.role[aria-current=true]{background:#1a212c;border-left-color:var(--glow)}
+#main{flex:1;overflow:auto;padding:24px 28px}
+#main h2{font:500 26px/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
+#main .meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+#main ul{padding-left:18px;line-height:1.6;max-width:62ch;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--glow)}
+.grp{margin-bottom:22px}.grp h3{font-size:15px;margin:0 0 10px}
+.ct{display:grid;gap:12px;max-width:420px;margin-top:18px}
+.ct a{display:block;border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;font-size:16px}
+.ct a small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+.ct a:hover,.ct a:focus-visible{border-color:var(--glow);outline:none}
+.sk{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:14px}
+.sk b{font-weight:400;width:170px;flex:none}
+.sk i{flex:1;max-width:320px;height:6px;background:#1a212c;border-radius:3px;overflow:hidden}
+.sk i em{display:block;height:100%;background:var(--bloom);border-radius:3px}
+@media(max-width:700px){#body{flex-direction:column}#roles{width:100%;display:flex;border-right:0;border-bottom:1px solid var(--line);padding:6px}.role{border-left:0;border-bottom:3px solid transparent;min-width:150px}.role[aria-current=true]{border-bottom-color:var(--glow)}#main{padding:18px}.sk b{width:120px}}
+</style>
+</head>
+<body>
+<div id="hud"><h1>Ardienne Salas’s office</h1><p>Drag to orbit, scroll or pinch to zoom, click the computer to read my experience, skills, projects and education, and click the fireplace to light it or put it out.</p></div>
+<button id="open">Open the computer</button>
+<div id="views" role="group" aria-label="Camera views"><button data-v="front">Front (Z)</button><button data-v="side">Side (X)</button><button data-v="top">Top (Y)</button><button data-v="reset">Reset view</button><button id="fireBtn" aria-pressed="true">Fireplace: on</button></div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Resume">
+ <div id="win">
+  <div id="bar" role="tablist">
+   <button class="tab" role="tab" data-t="exp" aria-selected="true">Experience</button>
+   <button class="tab" role="tab" data-t="skills" aria-selected="false">Skills</button>
+   <button class="tab" role="tab" data-t="projects" aria-selected="false">Projects</button>
+   <button class="tab" role="tab" data-t="edu" aria-selected="false">Education</button>
+   <button class="tab" role="tab" data-t="contact" aria-selected="false">Contact</button>
+   <button id="x">Close (Esc)</button>
+  </div>
+  <div id="body"><div id="roles"></div><div id="main"></div></div>
+ </div>
+</div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== EDIT THIS: replace the placeholder content with your resume ===== */
+const RESUME = {
+  roles: [
+    {title:"QA Analyst", company:"Canadian Imperial Bank of Commerce", dates:"January 2026 – Present",
+     bullets:["Led end-to-end QA for a major website redesign, validating typography, colour schemes, imagery, layouts and responsive components.","Developed and executed test plans and test cases, resolving functional, UI, cross-browser and responsive defects before production release.","Ran functional, regression, smoke and sanity testing across desktop and mobile, improving product stability and reliability.","Integrated automated test suites into Jenkins CI/CD pipelines, reducing manual testing effort and speeding up deployments.","Worked with developers, designers and product stakeholders to prioritize defects and streamline issue resolution.","Served as primary QA lead and point of contact: coordinated testing, tracked defects and gave final quality sign-off for the launch."],
+     tags:["Test planning","Regression testing","Cross-browser","Jenkins","CI/CD"]},
+    {title:"Associate QA Engineer", company:"Veeva Systems", dates:"December 2022 – October 2024",
+     bullets:["Tested features in the RegulatoryOne division, manually and with automation, for functionality, compliance and customer satisfaction.","Wrote test plans in Google Sheets and test cases in TestRail, reducing post-release defects.","Designed automated UI and API test scripts with Cucumber and Postman, improving test efficiency by 30%.","Triaged failed automated test cases to separate real defects from automation script errors.","Integrated automated suites into Jenkins CI/CD pipelines.","Provided standby support on release dates, running sanity tests after each release environment update.","Led daily scrum meetings to align testing with sprint goals, working closely with engineers and product managers."],
+     tags:["Cucumber","Postman","TestRail","Jenkins","Agile"]},
+    {title:"Test Analyst", company:"Tata Consultancy Services (client: CIBC)", dates:"September 2021 – November 2022",
+     bullets:["Designed test plans for functional, regression and performance testing in Agile environments.","Developed and ran automated test scripts for banking applications, improving defect detection by 25%.","Helped build and maintain test automation for critical banking workflows.","Created and executed test cases in HP ALM and ran database validations with Oracle TOAD.","Reviewed and finalized test plans, test stage exit reports, test cases and the traceability matrix."],
+     tags:["HP ALM","Oracle TOAD","Test automation","Banking"]}
+  ],
+  skills: {
+    "Simulation software":["MATLAB","Multisim","NX Siemens","SolidWorks"],
+    "Programming":["Python","Java","C++","Linux","HTML","CSS","PHP","JSON","JavaScript","React","SQL"],
+    "CI/CD & cloud":["Heroku","AWS","Jenkins","Docker"],
+    "Development tools":["MS Office","Google apps","Git","JIRA","TestRail","Postman"],
+    "Testing & automation":["Selenium","TOSCA","Cucumber"]
+  },
+  projects: [
+    {side:"Thermal detection", small:"Capstone project", title:"Thermal Detection for High Body Temperatures", company:"Capstone project",
+     intro:"A real-time thermal detection system that calculates body temperature to flag possible COVID-19 candidates.",
+     bullets:["Design: used a Raspberry Pi, a FLIR Lepton thermal camera and Python, detecting people in frame with the HOG algorithm.","User interface: built a cloud-hosted app on Heroku showing captured frames of people with high body temperatures.","Project management: led a team of four.","Testing: used video recordings of crowded areas to check detection and temperature calculation.","Communication: wrote technical reports and schematics to strict deadlines and presented to the lead professor."],
+     tags:["Python","Raspberry Pi","FLIR Lepton","HOG","Heroku"]},
+    {side:"Driver assistance", small:"Engineering project", title:"Semi-Autonomous Advanced Driver-Assistance System", company:"Engineering project",
+     intro:"A system that lets drivers automatically adjust vehicle speed and safety distance from the vehicle ahead.",
+     bullets:["Project management: planned and delivered the final design with the team at every project stage.","User interface: built a UI to switch the system on and off and set speed and safety distance.","Testing: implemented the design on an ATV, with circuit design, prototyping, testing and enhancement in MATLAB, Simulink and unit tests.","Control: built a prototype with an Arduino, motor drive module, Bluetooth sensor and ultrasonic sensors.","The prototype detects objects and connects to the user’s phone to provide information."],
+     tags:["Arduino","MATLAB","Simulink","Ultrasonic sensors"]}
+  ],
+  education:{degree:"Bachelor of Engineering and Applied Science (Hons.), Software Engineering", school:"University of Ontario Institute of Technology (UOIT), Oshawa, Ontario"},
+  certs:["ISTQB Certified Tester – Foundation Level","TOSCA Automation Specialist"],
+  contact:{email:"ardiennesalas07@gmail.com", phone:"416-871-3932"}
+};
+/* ======================================================================= */
 
-				<!-- Header -->
-					<header id="header">
-						<div class="logo">
-							<span class="icon fa-gem"></span>
-						</div>
-						<div class="content">
-							<div class="inner">
-								<h1>Ardienne Salas</h1>
-								<p>A portfolio to display my projects and experience.</p>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								<li><a href="#about">About</a></li>
-								<li><a href="#work">Proj</a></li>
-								<li><a href="#exp">Exp</a></li>
-								<li><a href="#contact">Contact</a></li>
-								<!--<li><a href="#elements">Elements</a></li>-->
-							</ul>
-						</nav>
-					</header>
-
-				<!-- Main -->
-					<div id="main">
-
-						<!-- Intro -->
-							<article id="about">
-								<h2 class="major">About</h2>
-								<span class="image main"><img src="images/ontariotechu-og-image.jpg" alt="" /></span>
-								<p>Greetings,</p>
-								<p>My name is Ardienne Salas. I attended Ontario Tech University and graduated with an Honours Bachelors of Engineering and Applied Science degree specializing in Software Engineering. I am a motivated, results-driven graduate with a strong foundation in programming across multiple platforms.</p>
-								<p>I am seeking an opportunity to work at a company where I can utilize my programming and engineering principles to help complete projects and achieve business goals.</p>
-							</article>
-
-						<!-- Work -->
-							<article id="work">
-								<h2 class="major">Projects</h2>
-								<span class="image main"><img src="images/demo.jpg" alt="" /></span>
-								<h3>Capstone</h3>
-								<p>In my fourth and final year of my Bachelors, I led a team of four to create a thermal detection system for high body temperatures. This system used a thermal imaging camera and Artificial Intelligence to detect and caluclate a persons body temperature when entering the cameras view.
-									We built a prototype using a Rasberry Pi and the FLIR Lepton thermal imaging camera. Using our python program, we incorporated UVC and the HOG (Histogram of Oriented Gradients) algorithm into our code which allowed for our program to detect objects when captured by the camera.
-									Once a person was detected, it would use the radiometric values captured from the camera and export it to a NumPy Array to calculate the users overall temperature values. After the persons body temperature was calulated, if the temperature was above 37 degress celsius it would then screenshot that frame and be uploaded to our cloud hosted application.
-									This project was thought of as a solution to help mitigate further transmission of COVID-19.
-								</p>
-								<p>Click <a href="https://youtu.be/oi2pJHuVjsU">here</a> to watch the demo presentation</p>
-							
-								<h3></h3>
-							</article>
-
-						<!-- About -->
-							<article id="exp">
-								<h2 class="major">Experience</h2>
-								<span class="image main"><img src="images/CIBC.jpg" alt="" /></span>
-								<h3>CIBC Test Analyst</h3>
-								<p>
-									<li>Working with developers, testers, and business partners to develop testing plans for system and software changes.</li>
-									<li>Assisted in the building, implementing, and maintaining robust, repeatable, scalable automation solutions to enhance functional test team capabilities.</li>
-									<li>Generating and executing test cases in HP ALM and running database validations through Oracle TOAD.</li>
-									<li>Reviewing and finalizing project documents (Test Plan, Test Stage Exit Reports, Test Cases and Traceability Matrix).</li>
-								</p>
-								<h3>Impala Bicycles</h3>
-								<p>
-									<li>Building and maintaining brand new bikes. (road bikes, mountain bikes, BMX bikes, kids’ bikes)</li>
-									<li>Complying to all safety standards provided by the manufacturer to ensure all products are safe for consumers.</li>
-									<li>Scheduling and repairing customers’ bikes </li>
-									<li>Helping and advising customers to choose a safe a reliable bike to purchase</li>
-								</p>
-							</article>
-
-						<!-- Contact -->
-							<article id="contact">
-								<h2 class="major">Contact</h2>
-								<!--
-								<form method="post" action="index.php">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="text" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="4"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</form>
-							-->
-							<h3>Email:</h3>
-							<p>ardienne.salas@ontariotechu.net</p>
-
-							<h3>Phone:</h3>
-							<p>416-871-3932</p>
-								<ul class="icons">
-									<li><a href="https://twitter.com/rdnsx" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="https://www.linkedin.com/in/ardienne-salas-87ab771b8/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://www.instagram.com/rdnsx/" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="https://github.com/ardnsx" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</article>
-
-						<!-- Elements -->
-							<article id="elements">
-								<h2 class="major">Elements</h2>
-
-								<section>
-									<h3 class="major">Text</h3>
-									<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-									This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-									This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-									<hr />
-									<h2>Heading Level 2</h2>
-									<h3>Heading Level 3</h3>
-									<h4>Heading Level 4</h4>
-									<h5>Heading Level 5</h5>
-									<h6>Heading Level 6</h6>
-									<hr />
-									<h4>Blockquote</h4>
-									<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-									<h4>Preformatted</h4>
-									<pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let tab='exp', ri=0;
+const LISTS={exp:'roles',projects:'projects'};
+const chips=a=>`<div class="chips">${a.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const roles=$('#roles'), main=$('#main');
+  const list=RESUME[LISTS[tab]];
+  if(list){
+    if(ri>=list.length)ri=0;
+    roles.style.display='';
+    roles.innerHTML=list.map((r,i)=>`<button class="role" data-i="${i}" aria-current="${i===ri}">${esc(r.side||r.company)}<small>${esc(r.small||(r.title+' · '+r.dates))}</small></button>`).join('');
+    const r=list[ri];
+    main.innerHTML=`<h2>${esc(r.title)}</h2><p class="meta">${esc(r.company)}${r.dates?', '+esc(r.dates):''}</p>${r.intro?`<p>${esc(r.intro)}</p>`:''}<ul>${r.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${chips(r.tags)}`;
+  } else if(tab==='skills'){
+    roles.style.display='none';
+    main.innerHTML=Object.entries(RESUME.skills).map(([g,l])=>`<div class="grp"><h3>${esc(g)}</h3>${chips(l)}</div>`).join('');
+  } else if(tab==='contact'){
+    roles.style.display='none';
+    const c=RESUME.contact;
+    main.innerHTML=`<h2>Get in touch</h2><p class="meta">Email or call me about QA and software roles.</p><div class="ct"><a href="mailto:${esc(c.email)}"><small>Email</small>${esc(c.email)}</a><a href="tel:${esc(c.phone.replace(/[^0-9+]/g,''))}"><small>Phone</small>${esc(c.phone)}</a></div>`;
+  } else {
+    roles.style.display='none';
+    const e=RESUME.education;
+    main.innerHTML=`<div class="grp"><h2>Education</h2><p class="meta">${esc(e.school)}</p><p>${esc(e.degree)}</p></div><div class="grp"><h3>Certifications</h3>${chips(RESUME.certs)}</div>`;
+  }
 }
+$('#roles').onclick=e=>{const b=e.target.closest('.role');if(b){ri=+b.dataset.i;render()}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;ri=0;render()});
+function showOverlay(){$('#ov').classList.add('on');render();$('#x').focus()}
+function openPC(){if($('#ov').classList.contains('on')||zooming)return;zoomIn(showOverlay)}
+function closePC(){if(!$('#ov').classList.contains('on'))return;$('#ov').classList.remove('on');zoomOut()}
+$('#open').onclick=openPC;$('#x').onclick=closePC;
+$('#ov').onclick=e=>{if(e.target.id==='ov')closePC()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closePC()});
 
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-								</section>
+/* ===== 3D scene ===== */
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07090d);
+const cam=new THREE.OrthographicCamera(-1,1,1,-1,-50,100);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o));
+function box(w,h,d,x,y,z,mat,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
 
-								<section>
-									<h3 class="major">Lists</h3>
+scene.add(new THREE.HemisphereLight(0xa9bbe6,0x232a36,.8));
+const sun=new THREE.DirectionalLight(0xbcd0ff,.5);sun.position.set(6,10,8);sun.castShadow=true;sun.shadow.camera.left=-9;sun.shadow.camera.right=9;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;scene.add(sun);
+const lamp=new THREE.PointLight(0xffc77a,1.3,9);lamp.position.set(-3.8,2.6,-2.6);scene.add(lamp);
 
-									<h4>Unordered</h4>
-									<ul>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
+// floor, walls, pillar
+const woodTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const tones=['#b8926b','#ac8760','#c29c75','#a98159','#b48c64'];
+  for(let r=0;r<8;r++){let x=-Math.random()*120;while(x<256){const w=90+Math.random()*100;
+    g.fillStyle=tones[Math.floor(Math.random()*tones.length)];g.fillRect(x,r*32,w,32);
+    g.strokeStyle='rgba(90,62,38,.22)';g.lineWidth=1;for(let k=0;k<3;k++){const y=r*32+5+Math.random()*22;g.beginPath();g.moveTo(x+4,y);g.lineTo(x+w-4,y+(Math.random()-.5)*3);g.stroke()}
+    g.strokeStyle='#7d5d3e';g.lineWidth=1.5;g.strokeRect(x,r*32,w,32);x+=w}}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,3);return t})();
+box(12,.3,9,0,-.15,0,M(0xffffff,{map:woodTex,roughness:.45,metalness:.05}));
+const brick=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#4a4f57';g.fillRect(0,0,128,128);g.strokeStyle='#2b2f35';g.lineWidth=3;for(let r=0;r<8;r++){g.beginPath();g.moveTo(0,r*16);g.lineTo(128,r*16);g.stroke();for(let k=0;k<4;k++){const x=k*32+(r%2?16:0);g.beginPath();g.moveTo(x,r*16);g.lineTo(x,r*16+16);g.stroke()}}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,2);return t})();
+const wallM=new THREE.MeshStandardMaterial({map:brick,roughness:.9});
+box(12,4.2,.5,0,2.1,-4.5,M(0x20242b));
+box(.5,4.2,9,-6,2.1,0,M(0x1a1d23));
+                       // brick pillar
+                // roof slab
+// centered window with a daytime city view
+const cityTex=(()=>{const c=document.createElement('canvas');c.width=512;c.height=384;const g=c.getContext('2d');
+  let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  const sky=g.createLinearGradient(0,0,0,384);sky.addColorStop(0,'#4f9fe6');sky.addColorStop(.65,'#bfe0f7');sky.addColorStop(1,'#eaf5fc');g.fillStyle=sky;g.fillRect(0,0,512,384);
+  const glow=g.createRadialGradient(400,70,4,400,70,110);glow.addColorStop(0,'rgba(255,250,215,1)');glow.addColorStop(.25,'rgba(255,248,210,.7)');glow.addColorStop(1,'rgba(255,248,210,0)');g.fillStyle=glow;g.fillRect(0,0,512,384);
+  g.fillStyle='rgba(255,255,255,.85)';[[90,70,42],[250,45,30],[330,110,38],[470,150,28]].forEach(([x,y,r])=>{[[0,0,1],[r*.8,6,.8],[-r*.8,8,.75]].forEach(([dx,dy,k])=>{g.beginPath();g.ellipse(x+dx,y+dy,r*k*1.3,r*k*.5,0,0,7);g.fill()})});
+  const layer=(col,minH,maxH,win,wa)=>{let x=-10;while(x<512){const w=26+R()*40,h=minH+R()*(maxH-minH);g.fillStyle=col;g.fillRect(x,384-h,w,h);if(R()<.25)g.fillRect(x+w/2-1,384-h-18,2,18);g.fillStyle=win;for(let yy=384-h+8;yy<380;yy+=11)for(let xx=x+5;xx<x+w-5;xx+=9)if(R()<wa)g.fillRect(xx,yy,4,5);x+=w+2+R()*6}};
+  layer('#a9c1d8',120,230,'rgba(255,255,255,.3)',.5);
+  layer('#7e9bb9',80,170,'rgba(255,255,255,.35)',.55);
+  layer('#4d6785',40,115,'rgba(255,236,170,.55)',.45);
+  return new THREE.CanvasTexture(c)})();
+const win=new THREE.Mesh(new THREE.PlaneGeometry(3.2,2.4),new THREE.MeshBasicMaterial({map:cityTex}));win.position.set(0,2.2,-4.24);scene.add(win);
+const fr=M(0x0c0e12);
+for(let i=-1;i<=1;i++)box(.08,2.4,.1,i*1.05,2.2,-4.2,fr);
+box(3.3,.08,.1,0,2.2,-4.2,fr);box(3.4,.1,.12,0,3.43,-4.2,fr);box(3.4,.1,.12,0,.98,-4.2,fr);box(.1,2.5,.12,-1.65,2.2,-4.2,fr);box(.1,2.5,.12,1.65,2.2,-4.2,fr);
+box(3.6,.06,.3,0,.93,-4.1,M(0x23272e));
+const dl=new THREE.PointLight(0xdceeff,1.1,9);dl.position.set(0,2.6,-3.4);scene.add(dl);
+const dp=new THREE.Mesh(new THREE.PlaneGeometry(3.2,2.2),new THREE.MeshBasicMaterial({color:0xe6f3ff,transparent:true,opacity:.22,depthWrite:false}));dp.rotation.x=-Math.PI/2;dp.position.set(0,.025,-3);scene.add(dp);
+// bench under the window
+const bw=M(0x6b4a32,{roughness:.5}),bl=M(0x15171b,{metalness:.3,roughness:.4});
+box(3,.12,.75,0,.5,-3.85,bw);
+[[-1.35,-4.1],[1.35,-4.1],[-1.35,-3.6],[1.35,-3.6]].forEach(([x,z])=>box(.08,.44,.08,x,.22,z,bl));
+box(2.9,.14,.65,0,.63,-3.85,M(0x2f3f5c,{roughness:.9}));
+// blue drapes matching the bench cushion
+const rod=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,5.2,10),M(0x15171b,{metalness:.5,roughness:.4}));rod.rotation.z=Math.PI/2;rod.position.set(0,3.68,-3.88);scene.add(rod);
+[-2.6,2.6].forEach(x=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),M(0x15171b,{metalness:.5,roughness:.4}));f.position.set(x,3.68,-3.88);scene.add(f)});
+const foldCols=[0x2f3f5c,0x263450,0x384a6b,0x2b3a56,0x34456a];
+[-2.05,2.05].forEach(cx=>{for(let i=0;i<5;i++)box(.14,3.5,.1,cx-.28+i*.14,1.85,-3.9+Math.sin(i*1.9)*.05,M(foldCols[i],{roughness:.95}))});
 
-									<h4>Alternate</h4>
-									<ul class="alt">
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
+// glass railing front + right
+const glass=new THREE.MeshPhysicalMaterial({color:0x9fc4ff,transparent:true,opacity:.18,roughness:.05});
 
-									<h4>Ordered</h4>
-									<ol>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis viverra.</li>
-										<li>Felis enim feugiat.</li>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis lorem.</li>
-										<li>Felis enim et feugiat.</li>
-									</ol>
-									<h4>Icons</h4>
-									<ul class="icons">
-										<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-										<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-										<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-										<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-									</ul>
 
-									<h4>Actions</h4>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-								</section>
 
-								<section>
-									<h3 class="major">Table</h3>
-									<h4>Default</h4>
-									<div class="table-wrapper">
-										<table>
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
 
-									<h4>Alternate</h4>
-									<div class="table-wrapper">
-										<table class="alt">
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
-								</section>
+// planters with flowers
+function planter(x,z,w){box(w,.5,.8,x,.25,z,M(0xe4e4e8));
+  for(let i=0;i<w*5;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.17+Math.random()*.08,8,6),M(i%3?0x7b4fd6:0xa58bf0));s.position.set(x-w/2+Math.random()*w,.65+Math.random()*.22,z+(Math.random()-.5)*.6);s.castShadow=true;scene.add(s)}
+  for(let i=0;i<w*3;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.14,6,5),M(0x2f6b3a));s.position.set(x-w/2+Math.random()*w,.6,z+(Math.random()-.5)*.6);scene.add(s)}}
 
-								<section>
-									<h3 class="major">Buttons</h3>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Primary</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button">Default</a></li>
-										<li><a href="#" class="button small">Small</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-										<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-									</ul>
-									<ul class="actions">
-										<li><span class="button primary disabled">Disabled</span></li>
-										<li><span class="button disabled">Disabled</span></li>
-									</ul>
-								</section>
+// potted plant
 
-								<section>
-									<h3 class="major">Form</h3>
-									<form method="post" action="#">
-										<div class="fields">
-											<div class="field half">
-												<label for="demo-name">Name</label>
-												<input type="text" name="demo-name" id="demo-name" value="" placeholder="Jane Doe" />
-											</div>
-											<div class="field half">
-												<label for="demo-email">Email</label>
-												<input type="email" name="demo-email" id="demo-email" value="" placeholder="jane@untitled.tld" />
-											</div>
-											<div class="field">
-												<label for="demo-category">Category</label>
-												<select name="demo-category" id="demo-category">
-													<option value="">-</option>
-													<option value="1">Manufacturing</option>
-													<option value="1">Shipping</option>
-													<option value="1">Administration</option>
-													<option value="1">Human Resources</option>
-												</select>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-												<label for="demo-priority-low">Low</label>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-high" name="demo-priority">
-												<label for="demo-priority-high">High</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-copy" name="demo-copy">
-												<label for="demo-copy">Email me a copy</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-human" name="demo-human" checked>
-												<label for="demo-human">Not a robot</label>
-											</div>
-											<div class="field">
-												<label for="demo-message">Message</label>
-												<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><input type="submit" value="Send Message" class="primary" /></li>
-											<li><input type="reset" value="Reset" /></li>
-										</ul>
-									</form>
-								</section>
 
-							</article>
 
-					</div>
+// rug
+const rc=document.createElement('canvas');rc.width=560;rc.height=400;const rg=rc.getContext('2d');
+(()=>{const g=rg,W=560,H=400,hw=280,hh=200,GOLD='#d9b76a',IV='#eadfc2',RED='#7d211e',NAVY='#16234a',GRN='#4d7a55';
+  const leaf=(x,y,a,l,c)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle=c;g.beginPath();g.ellipse(l/2,0,l/2,l/4,0,0,7);g.fill();g.restore()};
+  const flower=(x,y,r,c1,c2)=>{for(let i=0;i<8;i++){g.save();g.translate(x,y);g.rotate(i*Math.PI/4);g.fillStyle=c1;g.beginPath();g.ellipse(r*.62,0,r*.42,r*.2,0,0,7);g.fill();g.restore()}g.fillStyle=c2;g.beginPath();g.arc(x,y,r*.3,0,7);g.fill();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,r*.12,0,7);g.fill()};
+  function quad(){
+    for(let x=20;x<210;x+=40){flower(x,hh-36,13,x%80?IV:GOLD,RED);leaf(x+20,hh-44,-.5,14,GRN);leaf(x+20,hh-28,.5,14,GRN)}
+    for(let y=20;y<160;y+=40){flower(hw-36,y,13,y%80?IV:GOLD,RED);leaf(hw-44,y+20,1.1,14,GRN);leaf(hw-28,y+20,2,14,GRN)}
+    flower(hw-36,hh-36,17,GOLD,RED);
+    g.fillStyle=NAVY;g.beginPath();g.moveTo(hw-66,hh-66);g.arc(hw-66,hh-66,64,Math.PI,Math.PI*1.5);g.closePath();g.fill();
+    g.strokeStyle=GOLD;g.lineWidth=2;g.beginPath();g.arc(hw-66,hh-66,64,Math.PI,Math.PI*1.5);g.stroke();
+    flower(188,108,16,IV,RED);
+    g.fillStyle=NAVY;g.beginPath();g.ellipse(0,0,100,68,0,0,7);g.fill();
+    g.strokeStyle=GOLD;g.lineWidth=3;g.stroke();
+    g.fillStyle=IV;g.beginPath();g.ellipse(0,0,76,46,0,0,7);g.fill();g.strokeStyle=RED;g.lineWidth=2;g.stroke();
+    flower(0,0,40,RED,NAVY);flower(54,0,14,NAVY,GOLD);flower(0,32,13,NAVY,GOLD);
+    g.fillStyle=GOLD;g.beginPath();g.moveTo(98,0);g.lineTo(128,0);g.lineTo(98,10);g.fill();
+    g.beginPath();g.moveTo(0,66);g.lineTo(0,92);g.lineTo(12,66);g.fill();
+    flower(170,0,16,IV,NAVY);flower(0,112,16,IV,NAVY);flower(140,80,12,GOLD,NAVY);
+    g.strokeStyle=GOLD;g.lineWidth=2;g.beginPath();g.moveTo(100,22);g.quadraticCurveTo(140,40,140,80);g.stroke();
+    leaf(118,34,.9,16,GRN);leaf(150,10,-.4,16,GRN);leaf(30,98,1.3,14,GRN)
+  }
+  g.fillStyle=RED;g.fillRect(0,0,W,H);
+  g.fillStyle=NAVY;g.fillRect(14,14,W-28,H-28);
+  g.fillStyle=RED;g.fillRect(58,58,W-116,H-116);
+  g.strokeStyle=GOLD;g.lineWidth=3;g.strokeRect(6,6,W-12,H-12);g.strokeRect(14,14,W-28,H-28);g.strokeRect(58,58,W-116,H-116);
+  g.lineWidth=1;g.strokeStyle=IV;g.strokeRect(62,62,W-124,H-124);
+  for(const sx of[1,-1])for(const sy of[1,-1]){g.save();g.translate(hw,hh);g.scale(sx,sy);quad();g.restore()}
+})();
+const rug=new THREE.Mesh(new THREE.PlaneGeometry(5.6,4),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(rc),roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(0,.01,0);rug.receiveShadow=true;scene.add(rug);
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; Untitled. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-					</footer>
+// desk (rectangle)
+const dk=M(0x15171b,{roughness:.35,metalness:.3});
+box(4.4,.14,1.3,0,1.1,0,dk);
+[[-2,-.5],[2,-.5],[-2,.5],[2,.5]].forEach(([x,z])=>box(.1,1.1,.1,x,.55,z,dk));
+// monitor (clickable)
+const pc=new THREE.Group();scene.add(pc);
+const sc=document.createElement('canvas');sc.width=512;sc.height=320;const sg=sc.getContext('2d');
+const stex=new THREE.CanvasTexture(sc);
+function drawScreen(t){sg.fillStyle='#0d1626';sg.fillRect(0,0,512,320);sg.fillStyle='#8fb4ff';sg.font='600 34px sans-serif';sg.fillText('Ardienne Salas',34,70);sg.fillStyle='#8d95a3';sg.font='22px sans-serif';sg.fillText('QA & software engineering',34,104);
+  for(let i=0;i<5;i++){sg.fillStyle=i===(Math.floor(t/700)%5)?'#a58bf0':'#243049';sg.fillRect(34,140+i*26,200+((i*67)%160),12)}
+  sg.fillStyle='#e8eaee';sg.font='600 20px sans-serif';sg.fillText('Click to open ▸',34,296);stex.needsUpdate=true}
+box(1.5,.95,.07,0,1.95,-.45,M(0x0a0b0d),pc);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.85),new THREE.MeshBasicMaterial({map:stex}));scr.position.set(0,1.95,-.4);pc.add(scr);
+box(.1,.4,.1,0,1.4,-.45,dk,pc);box(.6,.04,.35,0,1.19,-.3,dk,pc);
+pc.children.forEach(c=>c.userData.pc=true);
+box(.9,.03,.3,0,1.2,.3,M(0x25282e));          // keyboard
+// papers, mug
+box(.5,.02,.65,1.2,1.19,.1,M(0xf2eed8));
+const mug=new THREE.Mesh(new THREE.CylinderGeometry(.1,.09,.18,12),M(0x6dc2a8));mug.position.set(.7,1.26,.3);scene.add(mug);
+// chair
+const cm=M(0x111214,{roughness:.4});
+box(.9,.12,.9,0,.75,1.5,cm);box(.9,.9,.1,0,1.3,2.0,cm);box(.1,.55,.1,0,.4,1.5,cm);box(.8,.05,.8,0,.12,1.5,cm);
+// side table with phone
 
-			</div>
 
-		<!-- BG -->
-			<div id="bg"></div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
 
-	</body>
+// modern linear fireplace, centered on the left wall
+const stoneTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const tones=['#6a6e75','#787c83','#5e6269','#84888e','#70747b'];
+  for(let r=0;r<8;r++){let x=-Math.random()*80;while(x<256){const w=50+Math.random()*80;g.fillStyle=tones[Math.floor(Math.random()*tones.length)];g.fillRect(x,r*32,w,32);
+      for(let k=0;k<30;k++){g.fillStyle=Math.random()<.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.1)';g.fillRect(x+Math.random()*w,r*32+Math.random()*32,2,2)}
+      g.strokeStyle='#3d4046';g.lineWidth=2;g.strokeRect(x,r*32,w,32);x+=w}}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+const stoneM=(w,h)=>{const t=stoneTex.clone();t.needsUpdate=true;t.repeat.set(w/2,h/2);return M(0xffffff,{map:t,roughness:.9})};
+box(.5,.7,3.4,-5.5,.35,0,stoneM(3.4,.7));box(.5,1.1,3.4,-5.5,1.85,0,stoneM(3.4,1.1));
+box(.5,.6,.5,-5.5,1,-1.45,stoneM(.5,.6));box(.5,.6,.5,-5.5,1,1.45,stoneM(.5,.6));
+box(.04,.6,2.4,-5.73,1,0,M(0x050607));
+box(.75,.14,3.7,-5.38,2.47,0,M(0x3b2416,{roughness:.3,metalness:.1}));box(.65,.05,3.55,-5.4,2.375,0,M(0x2a190f,{roughness:.4}));
+box(.9,.1,3.6,-5.35,.05,0,M(0x6d7178,{roughness:.7}));
+const embers=box(.4,.08,2.2,-5.5,.74,0,M(0xff7a1a,{emissive:0xff5a00,emissiveIntensity:1.2}));
+const flames=[];
+for(let i=0;i<9;i++){[[.1,.45,0xff8a2a],[.06,.3,0xffd36a]].forEach(([r,h,c])=>{const f=new THREE.Mesh(new THREE.ConeGeometry(r,h,6),new THREE.MeshBasicMaterial({color:c}));f.position.set(-5.5,.78+h/2,-1+i*.25);f.userData={h,i};scene.add(f);flames.push(f)})}
+const fl=new THREE.PointLight(0xff8a3a,1.4,7);fl.position.set(-5,1,0);scene.add(fl);
+const fg=new THREE.Mesh(new THREE.PlaneGeometry(1.6,3),new THREE.MeshBasicMaterial({color:0xff8a3a,transparent:true,opacity:.16,depthWrite:false}));fg.rotation.x=-Math.PI/2;fg.position.set(-4.6,.035,0);scene.add(fg);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fireOn=true,fireLevel=1;const emOn=new THREE.Color(0xff7a1a),emOff=new THREE.Color(0x2a2a2e);
+const fireHit=new THREE.Mesh(new THREE.BoxGeometry(.8,2.5,3.7),new THREE.MeshBasicMaterial({visible:false}));fireHit.position.set(-5.4,1.25,0);scene.add(fireHit);
+
+// floor-to-top light wood slat feature wall, centered on the left wall behind the fireplace
+const wb=M(0x1b1612,{roughness:.9});
+[-1.925,1.925].forEach(z=>box(.04,4.2,1.35,-5.73,2.1,z,wb));box(.04,1.8,2.5,-5.73,3.3,0,wb);
+const oak=[0xd4b88f,0xcaa97c,0xdcc19a];
+for(let i=0;i<31;i++){const z=-2.55+i*.17;const full=Math.abs(z)>=1.25;
+  box(.1,full?4.2:1.8,.12,-5.67,full?2.1:3.3,z,M(oak[i%3],{roughness:.55}))}
+box(.14,.06,5.2,-5.66,4.17,0,M(0xb99569,{roughness:.5}));
+
+// impressionist water-lily pond painting (original, in the style of Monet) above the fireplace
+const artTex=(()=>{const W=640,H=384,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  const grd=g.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#b6d1e6');grd.addColorStop(.5,'#8db4c9');grd.addColorStop(1,'#6a9f90');g.fillStyle=grd;g.fillRect(0,0,W,H);
+  const pal=[['#9cc3dc','#b8d3e6','#86a9c9','#c9bde0','#7fae9a','#d8c7e8'],['#6fa3b8','#8bb5c4','#a9a6d6','#5e8fae','#7bb59a','#c4d4e8'],['#4f8f78','#6aa58a','#3f7a6a','#7fb08f','#8fb9a8','#b88fb5']];
+  const dab=(x,y,w,h,a,col,al)=>{g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=al;g.fillStyle=col;g.beginPath();g.ellipse(0,0,w,h,0,0,7);g.fill();g.restore()};
+  for(let i=0;i<5200;i++){const y=R()*H,t=y/H,p=pal[t<.35?0:t<.7?1:2];dab(R()*W,y,6+R()*14,2+R()*3.5,(R()-.5)*.5,p[Math.floor(R()*p.length)],.55+R()*.35)}
+  g.globalAlpha=1;
+  for(let i=0;i<26;i++){const x=R()*70,y=R()*150;dab(x,y,2+R()*3,18+R()*40,(R()-.5)*.08,['#2f6b57','#3d7f62','#27564a'][i%3],.4)}
+  for(let i=0;i<24;i++){const y=H*(.42+R()*.52),x=R()*W,z=14+(y/H)*30;
+    dab(x,y,z*1.7,z*.5,(R()-.5)*.15,'#2f6a4f',.92);dab(x-z*.2,y-z*.1,z*1.2,z*.3,0,'#66ad77',.8);dab(x+z*.5,y+z*.05,z*.7,z*.2,0,'#86c28f',.55);
+    if(R()<.65){for(let k=0;k<4;k++)dab(x+(R()-.5)*z,y-z*.15+(R()-.5)*z*.2,z*.28,z*.2,R()*3,['#f0a6c4','#f7d3e2','#fff0f5','#e98bb0'][k],.95)}}
+  for(let i=0;i<60;i++)dab(R()*W,R()*H,3+R()*6,1+R()*1.5,(R()-.5)*.3,'#ffffff',.5);
+  const t=new THREE.CanvasTexture(c);return t})();
+const gold=M(0xc9a24d,{metalness:.5,roughness:.4});
+box(.08,.1,2.2,-5.58,4.055,0,gold);box(.08,.1,2.2,-5.58,2.705,0,gold);
+box(.08,1.45,.1,-5.58,3.38,-1.05,gold);box(.08,1.45,.1,-5.58,3.38,1.05,gold);
+box(.02,1.25,2,-5.6,3.38,0,M(0xf1ead8,{roughness:.9}));
+const art=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.15),new THREE.MeshBasicMaterial({map:artTex}));art.rotation.y=Math.PI/2;art.position.set(-5.585,3.38,0);scene.add(art);
+const artL=new THREE.PointLight(0xffe2b8,.5,5);artL.position.set(-4.9,3.5,0);scene.add(artL);
+
+// bookshelf to the right of the desk
+const sh=M(0x20252d,{roughness:.5,metalness:.2});
+box(2.2,3.1,.06,3.6,1.55,-4.2,sh);
+box(.08,3.1,.5,2.5,1.55,-4,sh);box(.08,3.1,.5,4.7,1.55,-4,sh);
+[.05,.8,1.55,2.3,3.05].forEach(y=>box(2.2,.06,.5,3.6,y+.03,-4,sh));
+const bookCols=[0x7b4fd6,0x4f7fd6,0xd6a14f,0x4fa38a,0xc45a6a,0xe8e6df,0x8fb4ff];
+[.08,.83,1.58,2.33].forEach((y,r)=>{let x=2.6;
+  while(x<4.5){const w=.07+Math.random()*.08,h=.35+Math.random()*.3;
+    if(r===2&&x>3.5&&x<4.1){x+=.5;continue}
+    box(w,h,.3,x+w/2,y+h/2,-4,M(bookCols[Math.floor(Math.random()*bookCols.length)],{roughness:.8}));x+=w+.01}});
+const vase=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.3,12),M(0xe4e4e8));vase.position.set(3.8,1.73,-4);scene.add(vase);
+for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.09,6,5),M(i%2?0x7b4fd6:0xa58bf0));s.position.set(3.8+(Math.random()-.5)*.15,1.98+Math.random()*.1,-4+(Math.random()-.5)*.1);scene.add(s)}
+const sl=new THREE.PointLight(0xffd9a0,.6,5);sl.position.set(3.6,2.6,-3.5);scene.add(sl);
+// matching bookshelf on the left of the window (mirror image)
+box(2.2,3.1,.06,-3.6,1.55,-4.2,sh);
+box(.08,3.1,.5,-2.5,1.55,-4,sh);box(.08,3.1,.5,-4.7,1.55,-4,sh);
+[.05,.8,1.55,2.3,3.05].forEach(y=>box(2.2,.06,.5,-3.6,y+.03,-4,sh));
+[.08,.83,1.58,2.33].forEach((y,r)=>{let x=2.6;
+  while(x<4.5){const w=.07+Math.random()*.08,h=.35+Math.random()*.3;
+    if(r===2&&x>3.5&&x<4.1){x+=.5;continue}
+    box(w,h,.3,-(x+w/2),y+h/2,-4,M(bookCols[Math.floor(Math.random()*bookCols.length)],{roughness:.8}));x+=w+.01}});
+const vase2=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.3,12),M(0xe4e4e8));vase2.position.set(-3.8,1.73,-4);scene.add(vase2);
+for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.09,6,5),M(i%2?0x7b4fd6:0xa58bf0));s.position.set(-3.8+(Math.random()-.5)*.15,1.98+Math.random()*.1,-4+(Math.random()-.5)*.1);scene.add(s)}
+const sl2=new THREE.PointLight(0xffd9a0,.6,5);sl2.position.set(-3.6,2.6,-3.5);scene.add(sl2);
+
+// ===== lamps & light fixtures =====
+function lampAt(x,y,z,h,int,dist){
+  const m=M(0x1b1d22,{metalness:.4});
+  box(.28,.03,.28,x,y+.015,z,m);box(.05,h,.05,x,y+h/2,z,m);
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.14,.22,.3,16,1,true),new THREE.MeshBasicMaterial({color:0xffe2a8,side:THREE.DoubleSide}));
+  shade.position.set(x,y+h+.1,z);scene.add(shade);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xfff3d0}));
+  bulb.position.set(x,y+h+.05,z);scene.add(bulb);
+  const l=new THREE.PointLight(0xffd9a0,int,dist);l.position.set(x,y+h+.1,z);scene.add(l);
+}
+lampAt(-1.7,1.17,-.2,.45,.9,6);      // desk lamp
+         // floor lamp by the left wall
+         // side table lamp
+           // floor lamp by the planter
+                                    // wall sconces
+
+// ===== camera orbit =====
+let ang=Math.PI/4, tgt=Math.PI/4, dist=16, pit=.51, tp=.51, zm=1, tz=1, look=new THREE.Vector3(0,1.2,0), anim=null, zooming=false, prevView=null;
+function place(){cam.position.set(look.x+Math.sin(ang)*Math.cos(pit)*dist,look.y+Math.sin(pit)*dist,look.z+Math.cos(ang)*Math.cos(pit)*dist);cam.lookAt(look);cam.zoom=zm;cam.updateProjectionMatrix()}
+function flyTo(o,dur,cb){anim={t0:performance.now(),dur,cb,from:{a:ang,p:pit,z:zm,x:look.x,y:look.y,zz:look.z},to:o}}
+function zoomIn(cb){zooming=true;prevView={a:tgt,p:tp,z:tz,x:look.x,y:look.y,zz:look.z};document.body.classList.add('zoomed');
+  flyTo({a:ang+Math.atan2(Math.sin(-ang),Math.cos(-ang)),p:.06,z:cam.right/1.2,x:0,y:1.95,zz:-.4},RM?1:1300,()=>{zooming=false;cb()})}
+function zoomOut(){document.body.classList.remove('zoomed');const v=prevView||{a:Math.PI/4,p:.51,z:1,x:0,y:1.2,zz:0};zooming=true;
+  flyTo({a:ang+Math.atan2(Math.sin(v.a-ang),Math.cos(v.a-ang)),p:v.p,z:v.z,x:v.x,y:v.y,zz:v.zz},RM?1:1000,()=>{zooming=false})}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);const s=Math.max(7.2,Math.min(9.5,7.2*(1.15*h/w)+0)),a=w/h;const v=a<1?9.5/a*.62:7.4;cam.left=-v*a;cam.right=v*a;cam.top=v;cam.bottom=-v;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();place();
+
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+let drag=null,hover=false;
+const cv=renderer.domElement;
+function hit(e){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);return ray.intersectObjects(pc.children).length>0}
+const ptrs=new Map();let pinch=0;
+function hitFire(e){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(scene.children,true)[0];return !!h&&h.object===fireHit}
+function toggleFire(){fireOn=!fireOn;const b=$('#fireBtn');b.textContent='Fireplace: '+(fireOn?'on':'off');b.setAttribute('aria-pressed',fireOn)}
+$('#fireBtn').onclick=toggleFire;
+const pd=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,a:tgt,p:tp,moved:0};cv.setPointerCapture(e.pointerId);if(ptrs.size===2)pinch=pd()});
+cv.addEventListener('pointermove',e=>{
+  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const d=pd();tz=Math.max(.6,Math.min(3,tz*d/pinch));pinch=d;if(drag)drag.moved=99;return}
+  if(drag){drag.moved=Math.max(drag.moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));tgt=drag.a-(e.clientX-drag.x)*.006;tp=Math.max(.12,Math.min(1.45,drag.p+(e.clientY-drag.y)*.005))}
+  else{hover=hit(e);cv.style.cursor=(hover||hitFire(e))?'pointer':'grab'}});
+cv.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(drag&&drag.moved<6){if(hit(e))openPC();else if(hitFire(e))toggleFire()}drag=null});
+cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();tz=Math.max(.6,Math.min(3,tz*Math.exp(-e.deltaY*.0015)))},{passive:false});
+const VIEWS={front:[0,.15],side:[Math.PI/2,.15],top:[0,1.45],reset:[Math.PI/4,.51]};
+document.querySelectorAll('#views button[data-v]').forEach(b=>b.onclick=()=>{const v=VIEWS[b.dataset.v];tgt+=Math.atan2(Math.sin(v[0]-tgt),Math.cos(v[0]-tgt));tp=v[1];tz=1});
+cv.addEventListener('pointerleave',()=>{hover=false});
+
+function loop(t){
+  if(anim){const k=Math.min(1,Math.max(0,(t-anim.t0)/anim.dur)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,f=anim.from,o=anim.to;
+    ang=tgt=f.a+(o.a-f.a)*e;pit=tp=f.p+(o.p-f.p)*e;zm=tz=f.z+(o.z-f.z)*e;look.set(f.x+(o.x-f.x)*e,f.y+(o.y-f.y)*e,f.zz+(o.zz-f.zz)*e);
+    if(k>=1){const cb=anim.cb;anim=null;if(cb)cb()}}
+  else{ang+=(tgt-ang)*.12;pit+=(tp-pit)*.12;zm+=(tz-zm)*.12}
+  place();
+  drawScreen(t);
+  scr.material.color.setScalar(hover?1.35:1);
+  lamp.intensity=1.25+Math.sin(t/900)*.05;
+  fireLevel+=((fireOn?1:0)-fireLevel)*.08;
+  flames.forEach(f=>{const k=Math.max(.001,(RM?1:.8+.35*Math.sin(t/140+f.userData.i*1.7)+.15*Math.sin(t/57+f.userData.i))*fireLevel);f.scale.y=k;f.position.y=.78+f.userData.h*k/2;f.visible=fireLevel>.03});
+  fl.intensity=(1.4+(RM?0:Math.sin(t/110)*.25))*fireLevel;fg.material.opacity=.16*fireLevel;embers.material.emissiveIntensity=1.2*fireLevel;embers.material.color.copy(emOff).lerp(emOn,fireLevel);
+  renderer.render(scene,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
 </html>
